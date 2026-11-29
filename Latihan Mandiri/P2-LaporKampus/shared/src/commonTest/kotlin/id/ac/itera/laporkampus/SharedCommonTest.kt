@@ -14,12 +14,8 @@ class StatusLaporanTest {
     fun main() = runBlocking {
         launch { println("Notifikasi terkirim") }
         val bersamaan = measureTime {
-            val a = async { ambilLaporan(7) }
-            val b = async { ambilRiwayat(7) }
-            a.await()
-            b.await()
-//            println(a.await().judul)
-//            println(b.await())
+            val a = async { ambilLaporan(7) }.await()
+            val b = async { ambilRiwayat(7) }.await()
         }
         val berurutan = measureTime {
             ambilLaporan(7)
