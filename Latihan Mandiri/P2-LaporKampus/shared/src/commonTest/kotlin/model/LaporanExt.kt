@@ -5,3 +5,4 @@ fun StatusLaporan.label(): String = when (this) {
     is StatusLaporan.Diproses -> "Ditangani $petugas"
     is StatusLaporan.Selesai -> "Selesai: $catatan"
 }
+fun Laporan.ringkas(): String = "#$id $judul, $lokasi"
