@@ -1,27 +1,26 @@
 package id.ac.itera.laporkampus
 
+import data.pantauStatus
+import model.label
 import data.ambilLaporan
 import data.ambilRiwayat
 import kotlinx.coroutines.*
-//import kotlinx.coroutines.async
-//import kotlinx.coroutines.launch
-//import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.flow.collect
 import kotlin.test.Test
 import kotlin.time.measureTime
 
 class StatusLaporanTest {
     @Test
     fun main() = runBlocking {
-        launch { println("Notifikasi terkirim") }
-        val bersamaan = measureTime {
-            val a = async { ambilLaporan(7) }.await()
-            val b = async { ambilRiwayat(7) }.await()
+        val aliran = pantauStatus(7)
+        println("Sebelum collect")
+        aliran.collect { status ->
+            println(status.label())
         }
-        val berurutan = measureTime {
-            ambilLaporan(7)
-            ambilRiwayat(7)
+        aliran.collect { status ->
+            println(status.label())
         }
-        println("Bersamaan: ${bersamaan.inWholeMilliseconds} ms")
-        println("Berurutan: ${berurutan.inWholeMilliseconds} ms")
+        println("Sesudah collect")
+        println(measureTime { aliran.collect( ) }.inWholeMilliseconds)
     }
 }
