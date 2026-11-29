@@ -1,3 +1,5 @@
+package model
+
 sealed class StatusLaporan {
     data object Baru : StatusLaporan()
     data class Diproses(val petugas: String) : StatusLaporan()
@@ -12,7 +14,7 @@ fun warna(s: StatusLaporan): String = when (s) {
     is StatusLaporan.Ditolak -> "merah"
 }
 
-fun main() {
-    val statusDitolak: StatusLaporan = StatusLaporan.Ditolak("Foto tidak jelas")
-    println(warna(statusDitolak))
-}
+//fun main() {
+//    val statusDitolak: StatusLaporan = StatusLaporan.Ditolak("Foto tidak jelas")
+//    println(warna(statusDitolak))
+//}

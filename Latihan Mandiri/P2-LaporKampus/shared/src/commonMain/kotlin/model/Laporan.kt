@@ -1,3 +1,5 @@
+package model
+
 data class Laporan(
     val id: Int,
     val judul: String,
