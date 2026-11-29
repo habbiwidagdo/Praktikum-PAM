@@ -9,6 +9,7 @@ fun warna(s: StatusLaporan): String = when (s) {
     StatusLaporan.Baru -> "abu-abu"
     is StatusLaporan.Diproses -> "kuning"
     is StatusLaporan.Selesai -> "hijau"
+    is StatusLaporan.Ditolak -> "merah"
 }
 
 fun main() {
