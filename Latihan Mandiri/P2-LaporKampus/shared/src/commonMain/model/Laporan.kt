@@ -5,3 +5,5 @@ data class Laporan(
     val fotoUrl: String?,
     val status: StatusLaporan = StatusLaporan.Baru
 )
+
+fun Laporan.adaFoto(): Boolean = fotoUrl != null
