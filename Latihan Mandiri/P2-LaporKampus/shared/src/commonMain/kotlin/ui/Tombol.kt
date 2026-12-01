@@ -12,6 +12,8 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.graphics.Color
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Upload
 import androidx.compose.material.icons.filled.Warning
 
 @Composable
@@ -28,7 +30,17 @@ fun Button(laporan: Laporan) {
         TextButton(onClick = { }){Text("Batal")}
         Icon(
             imageVector = Icons.Default.Warning,
-            contentDescription = null,
+            contentDescription = "Prioritas Tinggi",
+            tint = Color.Yellow
+        )
+        Icon(
+            imageVector = Icons.Default.Upload,
+            contentDescription = "Unggah File",
+            tint = Color.Yellow
+        )
+        Icon(
+            imageVector = Icons.Default.Download,
+            contentDescription = "Download File",
             tint = Color.Yellow
         )
     }
