@@ -32,6 +32,6 @@ fun LabelStatus(status: StatusLaporan) {
         fontSize = 12.sp,
         modifier = Modifier
             .background(warna, RoundedCornerShape(50))
-            .padding(horizontal = 12.dp, vertical = 4.dp)
+            .padding(horizontal = 16.dp, vertical = 8.dp)
     )
 }
