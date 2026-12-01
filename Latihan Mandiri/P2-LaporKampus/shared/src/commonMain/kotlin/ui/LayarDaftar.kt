@@ -13,6 +13,8 @@ fun LayarDaftar(semua: List<Laporan>) {
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
+//        verticalArrangement = Arrangement.SpaceBetween
+//        verticalArrangement = Arrangement.Center
     ) {
         Text("LaporKampus", fontSize = 28.sp)
         Text("${semua.size} laporan aktif", color = Color.Gray)
