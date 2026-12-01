@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.*
 fun FotoLaporan(laporan: Laporan) {
     Box(
         modifier = Modifier.fillMaxWidth().height(160.dp),
-        contentAlignment = Alignment.TopEnd
+        contentAlignment = Alignment.TopStart
     ) {
         FotoAtauKosong(laporan.fotoUrl)
         LabelStatus(laporan.status)
