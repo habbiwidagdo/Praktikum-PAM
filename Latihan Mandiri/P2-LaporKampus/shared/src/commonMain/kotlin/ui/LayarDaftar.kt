@@ -8,7 +8,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.graphics.Color
 
-
 @Composable
 fun LayarDaftar(semua: List<Laporan>) {
     Column(
@@ -18,5 +17,6 @@ fun LayarDaftar(semua: List<Laporan>) {
         Text("LaporKampus", fontSize = 28.sp)
         Text("${semua.size} laporan aktif", color = Color.Gray)
         semua.take(3).forEach { Text(it.judul) }
+
     }
 }
