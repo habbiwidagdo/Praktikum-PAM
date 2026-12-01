@@ -5,6 +5,7 @@ import androidx.compose.runtime.*
 import ui.LayarDaftar
 import model.Laporan
 import model.StatusLaporan
+import ui.BarisLokasi
 
 val contoh = listOf(
     Laporan(1, "Proyektor mati", "GKU 1 R201", null),
@@ -14,5 +15,5 @@ val contoh = listOf(
 
 @Composable
 fun App() = MaterialTheme {
-    LayarDaftar(contoh)
+    BarisLokasi(contoh[1].lokasi, contoh[1].judul)
 }

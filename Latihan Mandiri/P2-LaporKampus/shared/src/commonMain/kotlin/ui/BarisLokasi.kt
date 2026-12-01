@@ -19,7 +19,7 @@ fun BarisLokasi(lokasi: String, waktu: String) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(Icons.Default.Place, contentDescription = null)
-        Text(lokasi, modifier = Modifier.weight(1f))
-        Text(waktu, color = Color.Gray)
+        Text(lokasi, modifier = Modifier.weight(2f))
+        Text(waktu, color = Color.Gray, modifier = Modifier.weight(1f))
     }
 }
