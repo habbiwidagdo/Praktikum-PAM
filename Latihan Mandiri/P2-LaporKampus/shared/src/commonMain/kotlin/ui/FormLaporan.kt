@@ -19,9 +19,10 @@ fun FormLaporan() {
 //    val judul = remember { mutableStateOf("") }
 //    val (judul, setJudul) = remember { mutableStateOf("") }
     var lokasi by remember { mutableStateOf("") }
+    val galatJudul = if (judul.length in 1..2) "Minimal 3 Huruf" else null
     Column {
-        KolomTeks("Judul", judul) { judul = it }
-        KolomTeks("Lokasi", lokasi) { lokasi = it }
+        KolomTeks("Judul", judul, { judul = it }, pesanGalat = galatJudul)
+        KolomTeks("Lokasi", lokasi, { lokasi = it })
         Text("Pratinjau: $judul di $lokasi")
         Button(
             onClick = {judul =""; lokasi = ""}) {
