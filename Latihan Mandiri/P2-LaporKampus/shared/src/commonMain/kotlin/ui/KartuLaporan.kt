@@ -13,18 +13,28 @@ import androidx.compose.material3.Text
 import ui.LabelStatus
 import androidx.compose.ui.Alignment
 import model.ringkas
+import androidx.compose.foundation.clickable
+
 
 
 @Composable
-fun KartuLaporan(laporan: Laporan, oNClick: () -> Unit, ringkas: Boolean = false) {
-    Card(elevation = CardDefaults.cardElevation(2.dp)) {
+fun KartuLaporan(
+    laporan: Laporan,
+    ringkas: Boolean = false,
+    onKlik: () -> Unit = {}
+
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth().clickable { onKlik() },
+        elevation = CardDefaults.cardElevation(2.dp)
+    ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(Modifier.weight(1f)) {
                 Text(laporan.judul, fontWeight = FontWeight.Bold)
-                Text(laporan.lokasi, color = Color.Gray)
+                if (!ringkas) Text(laporan.lokasi, color = Color.Gray)
             }
             LabelStatus(laporan.status)
         }
