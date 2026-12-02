@@ -12,10 +12,11 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
 import ui.LabelStatus
 import androidx.compose.ui.Alignment
+import model.ringkas
 
 
 @Composable
-fun KartuLaporan(laporan: Laporan) {
+fun KartuLaporan(laporan: Laporan, oNClick: () -> Unit, ringkas: Boolean = false) {
     Card(elevation = CardDefaults.cardElevation(2.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(16.dp),
