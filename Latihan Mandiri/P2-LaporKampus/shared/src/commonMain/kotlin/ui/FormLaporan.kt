@@ -7,11 +7,13 @@ import androidx.compose.ui.unit.*
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+
 
 @Composable
 fun FormLaporan() {
 //    var judul by remember { mutableStateOf("") }
-    var judul by mutableStateOf("")
+    var judul by rememberSaveable { mutableStateOf("") }
     Column {
         TextField(
             value = judul,
