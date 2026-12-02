@@ -14,6 +14,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 fun FormLaporan() {
 //    var judul by remember { mutableStateOf("") }
     var judul by rememberSaveable { mutableStateOf("") }
+//    val judul = remember { mutableStateOf("") }
+//    val (judul, setJudul) = remember { mutableStateOf("") }
     Column {
         TextField(
             value = judul,
