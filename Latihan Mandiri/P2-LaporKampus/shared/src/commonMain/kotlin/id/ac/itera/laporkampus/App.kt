@@ -8,6 +8,7 @@ import model.StatusLaporan
 import ui.BarisLokasi
 import ui.FotoLaporan
 import ui.DaftarLaporan
+import ui.FormLaporan
 
 //val contoh = listOf(
 //    Laporan(1, "Proyektor mati", "GKU 1 R201", null),
@@ -21,5 +22,6 @@ val banyak = List(200) { i ->
 
 @Composable
 fun App() = MaterialTheme {
-    DaftarLaporan(banyak, onPilih = { println("Dipilih #${it.id}") })
+//    DaftarLaporan(banyak, onPilih = { println("Dipilih #${it.id}") })
+    FormLaporan()
 }
