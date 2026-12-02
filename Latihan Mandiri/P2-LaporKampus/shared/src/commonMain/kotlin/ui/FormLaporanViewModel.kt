@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import data.PenyimpananLaporan
 
 class FormLaporanViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(FormLaporanUiState())
@@ -19,7 +20,8 @@ class FormLaporanViewModel : ViewModel() {
         if (!_uiState.value.bisaKirim) return
         viewModelScope.launch {
             _uiState.update { it.copy(sedangMengirim = true) }
-            delay(800) // Modul 6: diganti panggilan server
+            delay(800)
+            PenyimpananLaporan.tambah(_uiState.value.judul, _uiState.value.lokasi)
             _uiState.value = FormLaporanUiState(pesan = "Laporan terkirim")
         }
     }

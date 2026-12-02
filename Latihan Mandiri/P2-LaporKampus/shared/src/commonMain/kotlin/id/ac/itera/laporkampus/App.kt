@@ -9,6 +9,12 @@ import ui.BarisLokasi
 import ui.FotoLaporan
 import ui.DaftarLaporan
 import ui.FormLaporan
+import data.PenyimpananLaporan
+import ui.FormLaporanScreen
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.*
+import androidx.compose.ui.unit.*
 
 //val contoh = listOf(
 //    Laporan(1, "Proyektor mati", "GKU 1 R201", null),
@@ -23,5 +29,13 @@ val banyak = List(200) { i ->
 @Composable
 fun App() = MaterialTheme {
 //    DaftarLaporan(banyak, onPilih = { println("Dipilih #${it.id}") })
-    FormLaporan()
+//    FormLaporan()
+    var diForm by remember { mutableStateOf(false) }
+    val daftar by PenyimpananLaporan.daftar.collectAsState()
+    Column {
+        Button(onClick = { diForm = !diForm }) {
+            Text(if (diForm) "Lihat daftar" else "Lapor")
+        }
+        if (diForm) FormLaporanScreen() else DaftarLaporan(daftar, onPilih = { })
+    }
 }
