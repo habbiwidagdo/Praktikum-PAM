@@ -15,16 +15,21 @@ import kotlinx.coroutines.flow.catch
 import kotlin.test.Test
 import kotlin.time.measureTime
 
+fun ulangi(kali: Int, aksi: (Int) -> Unit) {
+    for (i in 1..kali) aksi(i)
+}
+
 class StatusLaporanTest {
     @Test
     fun main() = runBlocking {
-        println(muatAman(7))
+        ulangi(3) { println("Laporan ke-$it") }
+//        println(muatAman(7))
 //        println(muatAman(0))
-        pantauStatus(7)
-            .onEach { if (it is StatusLaporan.Selesai) error("Koneksi putus") }
-            .map { it.label() }
-            .catch { emit("Status tidak bisa dimuat") }
+//        pantauStatus(7)
+//            .onEach { if (it is StatusLaporan.Selesai) error("Koneksi putus") }
+//            .map { it.label() }
+//            .catch { emit("Status tidak bisa dimuat") }
 //            .filter { it !is StatusLaporan.Baru }
-            .collect { println(it) }
+//            .collect { println(it) }
     }
 }
