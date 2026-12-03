@@ -1,13 +1,10 @@
 package ui
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-
 
 @Composable
 fun KolomTeks(
@@ -16,12 +13,19 @@ fun KolomTeks(
     onValueChange: (String) -> Unit,
     pesanGalat: String? = null
 ) {
-    var isi by remember{ mutableStateOf(value) }
-    OutlinedTextField(
-        value = isi,
-        onValueChange = { isi = it; onValueChange(it) },
-        label = { Text(label) },
-//        isError = pesanGalat != null,
-//        supportingText = { pesanGalat?.let {Text(it)} }
-    )
+    Column {
+        OutlinedTextField(
+            value = value,
+            onValueChange = onValueChange,
+            label = { Text(label) },
+            isError = pesanGalat != null
+        )
+        if (pesanGalat != null) {
+            Text(
+                text = pesanGalat,
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodySmall
+            )
+        }
+    }
 }

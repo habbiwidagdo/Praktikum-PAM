@@ -1,129 +1,94 @@
 package id.ac.itera.laporkampus
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.List
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material3.*
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import data.PenyimpananLaporan
-import ui.DetailLaporanScreen
+import nav.RuteAsisten
+import nav.RuteBeranda
+import nav.RuteDetail
+import nav.RuteForm
+import nav.RuteProfil
+import nav.TAB
+import nav.pindahTab
+import ui.DetailViewModel
 import ui.FormLaporanScreen
-import ui.LayarUtama
-import ui.SapaanPelapor
+import ui.LayarDaftar
+import ui.LayarDetail
 
 @Composable
-fun App() = MaterialTheme {
-    val navController = rememberNavController()
-    val daftar by PenyimpananLaporan.daftar.collectAsState()
-    val navBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentDestination = navBackStackEntry?.destination
+fun LaporKampusApp() {
+    val nav = rememberNavController()
 
-    Scaffold(
-        bottomBar = {
-            NavigationBar {
-                NavigationBarItem(
-                    icon = { Icon(Icons.Default.List, contentDescription = "Daftar") },
-                    label = { Text("Daftar") },
-                    selected = currentDestination?.hierarchy?.any { it.route?.contains("Daftar") == true } == true,
-                    onClick = {
-                        // Navigate polos tanpa popUpTo / restoreState
-                        navController.navigate(Rute.Daftar)
-                    },
-                )
-                NavigationBarItem(
-                    icon = { Icon(Icons.Default.Add, contentDescription = "Form") },
-                    label = { Text("Form") },
-                    selected = currentDestination?.hierarchy?.any { it.route?.contains("Form") == true } == true,
-                    onClick = {
-                        // Navigate polos tanpa popUpTo / restoreState
-                        navController.navigate(Rute.Form)
-                    },
-                )
-                NavigationBarItem(
-                    icon = { Icon(Icons.Default.Person, contentDescription = "Profil") },
-                    label = { Text("Profil") },
-                    selected = currentDestination?.hierarchy?.any { it.route?.contains("Profil") == true } == true,
-                    onClick = {
-                        // Navigate polos tanpa popUpTo / restoreState
-                        navController.navigate(Rute.Profil(nama = "Pelapor Kampus"))
-                    },
-                )
-            }
-        },
-    ) { innerPadding ->
-        NavHost(
-            navController = navController,
-            startDestination = Rute.Daftar,
-            modifier = Modifier.padding(innerPadding),
-        ) {
-            composable<Rute.Daftar> {
-                LayarUtama(
-                    semua = daftar,
-                    onTambahLaporan = {
-                        navController.navigate(Rute.Form)
-                    },
-                    onPilihLaporan = { laporan ->
-                        navController.navigate(Rute.Detail(laporan.id))
-                    },
-                    onBukaProfil = {
-                        navController.navigate(Rute.Profil(nama = "Pelapor Kampus"))
-                    },
-                    onBukaStatistik = {
-                        navController.navigate(Rute.Statistik)
-                    },
-                )
-            }
-            composable<Rute.Form> {
-                FormLaporanScreen(
-                    selesai = {
-                        navController.popBackStack()
-                    },
-                )
-            }
-            composable<Rute.Detail> { backStackEntry ->
-                val route: Rute.Detail = backStackEntry.toRoute()
-                val laporan = daftar.find { it.id == route.id }
-                DetailLaporanScreen(
-                    laporan = laporan,
-                    onKembali = {
-                        navController.popBackStack()
-                    },
-                )
-            }
-            composable<Rute.Profil> { backStackEntry ->
-                val route: Rute.Profil = backStackEntry.toRoute()
-                Column(Modifier.padding(16.dp)) {
-                    OutlinedButton(onClick = { navController.popBackStack() }) {
-                        Text("Kembali")
+    MaterialTheme {
+        Scaffold(
+            bottomBar = {
+                NavigationBar {
+                    val entry by nav.currentBackStackEntryAsState()
+                    TAB.forEach { tab ->
+                        NavigationBarItem(
+                            selected = entry?.destination?.hasRoute(tab.rute::class) == true,
+                            onClick = { pindahTab(nav, tab.rute) },
+                            icon = { Icon(tab.ikon, contentDescription = null) },
+                            label = { Text(tab.label) }
+                        )
                     }
-                    Spacer(Modifier.height(16.dp))
-                    SapaanPelapor(nama = route.nama)
                 }
             }
-            composable<Rute.Statistik> {
-                Column(Modifier.padding(16.dp)) {
-                    OutlinedButton(onClick = { navController.popBackStack() }) {
-                        Text("Kembali")
-                    }
-                    Spacer(Modifier.height(16.dp))
-                    Text("Statistik Laporan", fontSize = 24.sp)
-                    Text("Total Laporan Aktif: ${daftar.size}", fontSize = 16.sp)
+        ) { padding ->
+            NavHost(
+                navController = nav,
+                startDestination = RuteBeranda,
+                modifier = Modifier.padding(padding)
+            ) {
+                composable<RuteBeranda> {
+                    LayarDaftar(
+                        bukaDetail = { id -> nav.navigate(RuteDetail(id)) },
+                        bukaForm = { nav.navigate(RuteForm) }
+                    )
+                }
+                composable<RuteDetail> { entry ->
+                    val id = entry.toRoute<RuteDetail>().id
+                    val vm = viewModel(key = "detail_$id") { DetailViewModel(id) }
+                    val state by vm.uiState.collectAsState()
+                    LayarDetail(
+                        state = state,
+                        kembali = { nav.popBackStack() }
+                    )
+                }
+                composable<RuteForm> {
+                    FormLaporanScreen(
+                        selesai = { idBaru ->
+                            if (idBaru != null) {
+                                nav.navigate(RuteDetail(idBaru)) {
+                                    popUpTo<RuteBeranda>()
+                                    launchSingleTop = true
+                                }
+                            } else {
+                                nav.popBackStack()
+                            }
+                        }
+                    )
+                }
+                composable<RuteAsisten> {
+                    Text("Asisten AI, diisi di Modul 9")
+                }
+                composable<RuteProfil> {
+                    Text("Profil")
                 }
             }
         }

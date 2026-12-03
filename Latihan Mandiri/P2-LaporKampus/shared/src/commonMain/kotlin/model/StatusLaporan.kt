@@ -5,14 +5,3 @@ sealed class StatusLaporan {
     data class Diproses(val petugas: String) : StatusLaporan()
     data class Selesai(val catatan: String) : StatusLaporan()
 }
-
-fun warna(s: StatusLaporan): String = when (s) {
-    StatusLaporan.Baru -> "abu-abu"
-    is StatusLaporan.Diproses -> "kuning"
-    is StatusLaporan.Selesai -> "hijau"
-}
-
-//fun main() {
-//    val statusDitolak: StatusLaporan = StatusLaporan.Ditolak("Foto tidak jelas")
-//    println(warna(statusDitolak))
-//}
