@@ -65,6 +65,7 @@ kotlin {
             implementation(libs.sqldelight.coroutines.extensions)
             implementation(libs.androidx.datastore.core)
             implementation(libs.androidx.datastore.preferences.core)
+            
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
