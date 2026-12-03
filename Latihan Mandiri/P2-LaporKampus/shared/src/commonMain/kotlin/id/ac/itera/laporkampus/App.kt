@@ -51,7 +51,7 @@ fun App() = MaterialTheme {
         }
         composable<Rute.Form> {
             FormLaporanScreen(
-                onKembali = {
+                selesai = {
                     navController.popBackStack()
                 },
             )
