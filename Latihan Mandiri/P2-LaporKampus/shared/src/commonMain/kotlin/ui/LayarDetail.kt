@@ -13,11 +13,41 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import model.label
+import model.StatusLaporan
+import androidx.compose.material3.Button
 
+
+//@Composable
+//fun LayarDetail(
+//    state: DetailUiState,
+//    kembali: () -> Unit
+//) {
+//    Column(
+//        modifier = Modifier.padding(16.dp),
+//        verticalArrangement = Arrangement.spacedBy(8.dp)
+//    ) {
+//        TextButton(onClick = kembali) { Text("Kembali") }
+//        when (state) {
+//            DetailUiState.Memuat -> CircularProgressIndicator()
+//            DetailUiState.TidakDitemukan -> Text("Laporan tidak ditemukan")
+//            is DetailUiState.Ada -> {
+//                Text(
+//                    text = state.laporan.judul,
+//                    fontSize = 24.sp,
+//                    fontWeight = FontWeight.Bold
+//                )
+//                Text(state.laporan.lokasi, color = Color.Gray)
+//                LabelStatus(state.laporan.status)
+//                Text(state.laporan.status.label())
+//            }
+//        }
+//    }
+//}
 @Composable
 fun LayarDetail(
     state: DetailUiState,
-    kembali: () -> Unit
+    kembali: () -> Unit,
+    onUbahStatus: (StatusLaporan) -> Unit = {}
 ) {
     Column(
         modifier = Modifier.padding(16.dp),
@@ -36,6 +66,13 @@ fun LayarDetail(
                 Text(state.laporan.lokasi, color = Color.Gray)
                 LabelStatus(state.laporan.status)
                 Text(state.laporan.status.label())
+                Button(
+                    onClick = {
+                        onUbahStatus(StatusLaporan.Diproses("Pak Joko"))
+                    }
+                ) {
+                    Text("Tandai Diproses")
+                }
             }
         }
     }

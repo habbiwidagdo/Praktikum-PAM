@@ -26,4 +26,12 @@ object PenyimpananLaporan {
         }
         return idTerbaru
     }
+
+    fun ubahStatus(id: Int, statusBaru: StatusLaporan) {
+        _daftar.update { lama ->
+            lama.map { item ->
+                if (item.id == id) item.copy(status = statusBaru) else item
+            }
+        }
+    }
 }

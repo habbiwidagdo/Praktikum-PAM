@@ -29,6 +29,7 @@ import ui.DetailViewModel
 import ui.FormLaporanScreen
 import ui.LayarDaftar
 import ui.LayarDetail
+import data.PenyimpananLaporan
 
 @Composable
 fun LaporKampusApp() {
@@ -61,13 +62,25 @@ fun LaporKampusApp() {
                         bukaForm = { nav.navigate(RuteForm) }
                     )
                 }
+//                composable<RuteDetail> { entry ->
+//                    val id = entry.toRoute<RuteDetail>().id
+//                    val vm = viewModel(key = "detail_$id") { DetailViewModel(id) }
+//                    val state by vm.uiState.collectAsState()
+//                    LayarDetail(
+//                        state = state,
+//                        kembali = { nav.popBackStack() }
+//                    )
+//                }
                 composable<RuteDetail> { entry ->
                     val id = entry.toRoute<RuteDetail>().id
                     val vm = viewModel(key = "detail_$id") { DetailViewModel(id) }
                     val state by vm.uiState.collectAsState()
                     LayarDetail(
                         state = state,
-                        kembali = { nav.popBackStack() }
+                        kembali = { nav.popBackStack() },
+                        onUbahStatus = { statusBaru ->
+                            PenyimpananLaporan.ubahStatus(id, statusBaru)
+                        }
                     )
                 }
                 composable<RuteForm> {
