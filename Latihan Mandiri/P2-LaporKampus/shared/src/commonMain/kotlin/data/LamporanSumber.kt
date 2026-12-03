@@ -5,7 +5,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import model.Laporan
-import kotlin.system.measureTimeMillis
 
 suspend fun ambilLaporan(id: Int): Laporan {
     delay(1000) // pura-pura menunggu server

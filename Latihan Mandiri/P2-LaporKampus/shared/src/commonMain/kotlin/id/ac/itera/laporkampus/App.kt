@@ -1,41 +1,64 @@
 package id.ac.itera.laporkampus
 
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.*
-import ui.LayarDaftar
-import model.Laporan
-import model.StatusLaporan
-import ui.BarisLokasi
-import ui.FotoLaporan
-import ui.DaftarLaporan
-import ui.FormLaporan
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import data.PenyimpananLaporan
+import kotlinx.serialization.Serializable
+import ui.DetailLaporanScreen
 import ui.FormLaporanScreen
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
-import androidx.compose.foundation.layout.*
-import androidx.compose.ui.unit.*
+import ui.LayarUtama
 
-//val contoh = listOf(
-//    Laporan(1, "Proyektor mati", "GKU 1 R201", null),
-//    Laporan(2, "AC mati", "GKU 2 R305", null, StatusLaporan.Diproses("Pak Joko")),
-//    Laporan(3, "Keran bocor", "Perpustakaan", null, StatusLaporan.Selesai("Keran diganti"))
-//)
+@Serializable
+object LayarUtamaRoute
 
-val banyak = List(200) { i ->
-    Laporan(i, "Laporan ke-$i", "GKU ${i % 3 + 1}", null)
-}
+@Serializable
+object FormLaporanRoute
+
+@Serializable
+data class DetailLaporanRoute(val id: Int)
 
 @Composable
 fun App() = MaterialTheme {
-//    DaftarLaporan(banyak, onPilih = { println("Dipilih #${it.id}") })
-//    FormLaporan()
-    var diForm by remember { mutableStateOf(false) }
+    val navController = rememberNavController()
     val daftar by PenyimpananLaporan.daftar.collectAsState()
-    Column {
-        Button(onClick = { diForm = !diForm }) {
-            Text(if (diForm) "Lihat daftar" else "Lapor")
+
+    NavHost(
+        navController = navController,
+        startDestination = LayarUtamaRoute,
+    ) {
+        composable<LayarUtamaRoute> {
+            LayarUtama(
+                semua = daftar,
+                onTambahLaporan = {
+                    navController.navigate(FormLaporanRoute)
+                },
+                onPilihLaporan = { laporan ->
+                    navController.navigate(DetailLaporanRoute(laporan.id))
+                },
+            )
         }
-        if (diForm) FormLaporanScreen() else DaftarLaporan(daftar, onPilih = { })
+        composable<FormLaporanRoute> {
+            FormLaporanScreen(
+                onKembali = {
+                    navController.popBackStack()
+                },
+            )
+        }
+        composable<DetailLaporanRoute> { backStackEntry ->
+            val route: DetailLaporanRoute = backStackEntry.toRoute()
+            val laporan = daftar.find { it.id == route.id }
+            DetailLaporanScreen(
+                laporan = laporan,
+                onKembali = {
+                    navController.popBackStack()
+                },
+            )
+        }
     }
 }
