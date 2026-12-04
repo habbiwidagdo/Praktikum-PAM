@@ -3,7 +3,6 @@ package ui
 data class FormLaporanUiState(
     val judul: String = "",
     val lokasi: String = "",
-    val prioritas: Int = 3,
     val sedangMengirim: Boolean = false,
     val pesan: String? = null,
     val idBaru: Int? = null
