@@ -1,12 +1,31 @@
 package ui
 
-data class FormLaporanUiState(
-    val judul: String = "",
-    val lokasi: String = "",
-    val sedangMengirim: Boolean = false,
-    val pesan: String? = null,
-    val idBaru: Int? = null
-) {
-    val bisaKirim: Boolean
-        get() = judul.isNotBlank() && lokasi.isNotBlank() && !sedangMengirim
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.runComposeUiTest
+import data.SumberUji
+import kotlin.test.Test
+
+@OptIn(ExperimentalTestApi::class)
+class FormLaporanUiTest {
+
+    @Test
+    fun kirimAktifSetelahFormDiisi() = runComposeUiTest {
+        setContent {
+            FormLaporanScreen(
+                selesai = {},
+                vm = FormLaporanViewModel(SumberUji())
+            )
+        }
+
+        onNodeWithText("Kirim").assertIsNotEnabled()
+
+        onNodeWithText("Judul").performTextInput("AC mati")
+        onNodeWithText("Lokasi").performTextInput("GKU 1 R201")
+
+        onNodeWithText("Kirim").assertIsEnabled()
+    }
 }
