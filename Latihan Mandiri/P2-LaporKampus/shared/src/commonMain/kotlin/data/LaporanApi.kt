@@ -9,7 +9,7 @@ import io.ktor.http.ContentType
 import io.ktor.http.contentType
 
 // Ganti dengan URL REST API kelompokmu tanpa tanda '/' di akhir
-const val BASE_URL = "https://example.com"
+const val BASE_URL = "https://6b126b7c346a7b14ea74f852.mockapi.io"
 
 class LaporanApi(private val client: HttpClient) {
     suspend fun semua(): List<LaporanDto> =
