@@ -21,8 +21,8 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun LayarAsisten(
-    vm: AsistenViewModel,
-    onPakaiSaran: (SaranLaporan) -> Unit = {}
+    vm: AsistenViewModel = koinViewModel(),
+    onPakaiSaran: (ai.SaranLaporan) -> Unit = {}
 ) {
     val state by vm.ui.collectAsState()
     var deskripsi by remember { mutableStateOf("") }
