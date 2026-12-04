@@ -2,36 +2,54 @@ package ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import data.PenyimpananLaporan
-import kotlinx.coroutines.delay
+import data.Sumber
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import model.Laporan
 
-class FormLaporanViewModel : ViewModel() {
+class FormLaporanViewModel(
+    private val sumber: Sumber<Laporan>
+) : ViewModel() {
+
     private val _uiState = MutableStateFlow(FormLaporanUiState())
-    val uiState = _uiState.asStateFlow()
+    val uiState: StateFlow<FormLaporanUiState> = _uiState.asStateFlow()
 
-    fun ubahJudul(teks: String) =
-        _uiState.update { it.copy(judul = teks.take(40)) }
+    fun ubahJudul(teks: String) {
+        _uiState.update { it.copy(judul = teks.take(40), pesan = null) }
+    }
 
-    fun ubahLokasi(teks: String) =
-        _uiState.update { it.copy(lokasi = teks) }
+    fun ubahLokasi(teks: String) {
+        _uiState.update { it.copy(lokasi = teks, pesan = null) }
+    }
 
     fun kirim() {
-        if (!_uiState.value.bisaKirim) return
+        val saatIni = _uiState.value
+        if (!saatIni.bisaKirim) return
         viewModelScope.launch {
-            _uiState.update { it.copy(sedangMengirim = true) }
-            delay(800)
-            val id = PenyimpananLaporan.tambah(
-                judul = _uiState.value.judul,
-                lokasi = _uiState.value.lokasi
-            )
-            _uiState.update {
+            _uiState.update { it.copy(sedangMengirim = true, pesan = null) }
+            _uiState.value = try {
+                val terkirim = sumber.kirim(
+                    Laporan(
+                        id = 0,
+                        judul = saatIni.judul,
+                        lokasi = saatIni.lokasi,
+                        fotoUrl = null
+                    )
+                )
                 FormLaporanUiState(
                     pesan = "Laporan terkirim",
-                    idBaru = id
+                    idBaru = terkirim.id
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                saatIni.copy(
+                    sedangMengirim = false,
+                    pesan = "Gagal mengirim laporan. Coba lagi."
                 )
             }
         }
